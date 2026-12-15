@@ -1,0 +1,9 @@
+STEP #,ACTION TAKEN,COLUMN(S) AFFECTED,DETAILS/RULES APPLIED,ROWS/CELLS IMPACTED
+1,Checked for exact duplicate rows,All columns,Ran duplicate check across full records; verified no exact duplicate rows existed,0 duplicate rows removed 
+2,Checked text encoding quirks,Product.Name,Searched for encoding artifacts; none found/needed in current pass,0 rows changed
+3,Removed corrupted/non-analytical column,记录数,Deleted garbled column containing constant placeholder value 1,1 column removed 
+4,Removed PII field for privacy compliance,Customer.Name,Deleted customer names to keep dataset free of personally identifiable information,1 column removed
+5,Standardized date format,"Order.Date, Ship.Date",Formatted dates as YYYY-MM-DD (removing 00:00:00.000 timestamps) for consistent sorting/calculations,2 columns formatted
+6,Added calculated profit margin column,Profit Margin,"Created dynamic =IF(Sales=0, 0, Profit/Sales) formula","51,290 rows populated"
+7,Added calculated discount tier column,Discount Tier,"Created nested IF formula grouping discounts into No Discount, Low (1%-20%), Medium (21%-50%), and High (>50%)","51,290 rows populated"
+8,Added calculated order year column,Order Year,Created =YEAR(Order.Date) formula to extract the 4-digit order year for 2011�2014 trend comparisons,"51,290 rows populated"
